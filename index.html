@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fano Andriamahefa portfolio</title>
+<meta name="claude:search" content="A one-page developer portfolio for a full-stack Ruby on Rails and Vue.js developer. Visitors browse selected projects shown as 3D illustrations, a work timeline, a grid of 3D technology tiles with logos, spoken languages with flags, and contact links. Deep navy hero with floating 3D tech blocks around a laptop and phone, white sections below. Also known as a personal website, online resume or developer homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1721);--ink:light-dark(#16222d,#e8eef3);--muted:light-dark(#51616d,#a1b2bf);
+  --soft:light-dark(#f1f5f8,#122230);--line:light-dark(#dbe3e9,#223648);
+  --tile:light-dark(#ffffff,#183044);--edge:light-dark(#d3dee6,#0a1520);
+  --navy:#17324a;--navy2:#22445f;--deep:#10263a;--sky:#5cc2e6;--skyd:#2b8fb5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Lato",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.05}
+h3{font-weight:700}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff1a}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px)}
+nav .logo{font-family:"Newsreader",Georgia,serif;font-size:21px;text-decoration:none}
+nav .links{display:flex;align-items:center;gap:2px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#d6e3ec;min-height:44px;display:inline-flex;align-items:center}
+nav .links a:hover,nav .links a:focus-visible{background:#ffffff1a;color:#fff;outline:none}
+nav .links a.ic{padding:10px}
+nav .links svg{width:18px;height:18px;fill:currentColor}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding-bottom:clamp(40px,5vw,72px)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 55 16.5v31L28 63 1 47.5v-31zM28 63v34M1 16.5 0 16M55 16.5l1-.5' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 75%);mask-image:linear-gradient(100deg,transparent 30%,#000 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.me img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 0 -2px var(--deep),0 16px 30px #0006}
+.me span{color:#b8cad8;font-size:15px;line-height:1.45}
+.me b{color:#fff;font-size:16px}
+.hero h1{font-size:clamp(38px,5.2vw,56px)}
+.hero h1 em{font-style:normal}
+.lead{margin-top:20px;font-size:18px;color:#d6e3ec;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15.5px;transition:translate .15s,box-shadow .15s}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.primary{background:var(--sky);color:#0b2233;box-shadow:0 5px 0 var(--skyd)}
+.btn.primary:hover{translate:0 2px;box-shadow:0 3px 0 var(--skyd)}
+.btn.ghost{color:#fff;background:#ffffff14;box-shadow:inset 0 0 0 1.5px #ffffff4d}
+.btn.ghost:hover{background:#ffffff24}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* 3D stage */
+.stage{position:relative;height:clamp(360px,40vw,500px);perspective:1400px}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(8deg + var(--rx,0deg))) rotateY(calc(-14deg + var(--ry,0deg)));transition:transform .4s ease-out}
+.floor{position:absolute;left:8%;right:4%;bottom:2%;height:60px;border-radius:50%;background:radial-gradient(closest-side,#0009,transparent);transform:translateZ(-40px)}
+.laptop{position:absolute;left:2%;top:12%;width:82%;transform:translateZ(0)}
+.lid{background:#0f2333;border-radius:14px;padding:10px;border:1px solid #2f4e66;box-shadow:0 2px 0 #3b5d78 inset,10px 12px 0 #0a1824,24px 34px 60px #0008}
+.screen{background:#f6f9fb;color:#1b2a36;border-radius:7px;overflow:hidden;font-size:12.5px;line-height:1.45}
+.base{height:16px;margin:0 -6% 0;background:linear-gradient(#c9d6df,#8da1b0);border-radius:0 0 18px 18px;box-shadow:0 10px 24px #0007}
+.base::before{content:"";display:block;width:18%;height:6px;margin:0 auto;background:#9fb1be;border-radius:0 0 8px 8px}
+.bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#e4ebf0}
+.bar i{width:9px;height:9px;border-radius:50%;background:#c3ced7}
+.bar span{margin-left:8px;background:#fff;border-radius:5px;padding:2px 10px;color:#56656f;font-size:12px}
+.app{display:grid;grid-template-columns:96px minmax(0,1fr)}
+.app aside{background:#17324a;color:#cfe0ec;padding:12px 10px;display:grid;gap:7px;align-content:start;font-size:12px}
+.app aside b{color:#fff;font-size:13px;margin-bottom:2px}
+.app aside span.on{color:#fff;background:#ffffff1f;border-radius:4px;padding:2px 6px;margin-inline:-6px}
+.app .m{padding:12px 14px 16px}
+.app .t{font-weight:700;font-size:13.5px;margin-bottom:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.kpis div{background:#fff;border:1px solid #e1e8ed;border-radius:6px;padding:7px 9px}
+.kpis b{display:block;font-size:16px}
+.kpis small{color:#56656f;font-size:12px}
+.rows div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #e1e8ed;white-space:nowrap}
+.rows span{overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:12px;border-radius:99px;padding:3px 9px;font-weight:700}
+.p1{background:#dff3fb;color:#0b5c7a}.p2{background:#fff1cc;color:#7a5600}.p3{background:#dcf5e6;color:#17663b}
+
+.phone{position:absolute;width:150px;background:#0f2333;border-radius:26px;padding:8px;border:1px solid #2f4e66;box-shadow:8px 10px 0 #0a1824,20px 30px 50px #0009}
+.hero .phone{right:0;bottom:6%;transform:translateZ(110px) rotateY(-6deg)}
+.ps{background:#fff;color:#1b2a36;border-radius:19px;padding:16px 11px;font-size:12px;display:grid;gap:7px;line-height:1.4}
+.ps b{font-size:14px}
+.ps small{color:#56656f;margin-top:-5px}
+.goal{background:#f1f5f8;border-radius:8px;padding:6px 8px}
+.track{height:5px;background:#dbe4ea;border-radius:9px;margin-top:5px}
+.track i{display:block;height:100%;border-radius:9px;background:#17324a}
+.habit{display:flex;align-items:center;gap:6px}
+.habit i{width:13px;height:13px;border-radius:4px;border:1.5px solid #17324a;flex:none}
+.habit i.d{background:#17324a}
+
+.cube{position:absolute;width:var(--s,64px);height:var(--s,64px);border-radius:16px;background:linear-gradient(145deg,#fff,#e3ebf1);display:grid;place-items:center;
+  box-shadow:0 1px 0 #fff inset,0 8px 0 #b9c8d3,0 9px 0 #a7b8c4,0 22px 30px #0007;animation:float 5s ease-in-out infinite}
+.cube i{font-size:calc(var(--s,64px) * .56)}
+.note{position:absolute;left:0;bottom:-6px;color:#8fa6b8;font-size:13px}
+
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{font-size:clamp(34px,4.4vw,48px)}
+.head p{color:var(--muted);max-width:32em}
+
+/* projects */
+.projects{display:grid;gap:clamp(20px,3vw,32px)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:22px;overflow:hidden;background:var(--soft)}
+.proj:nth-child(even) .art{order:2}
+.art{position:relative;min-height:360px;perspective:1100px;overflow:hidden;display:grid;place-items:center}
+.txt{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:14px}
+.tag{font-size:14.5px;color:var(--muted)}
+.txt h3{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(32px,3.4vw,40px);line-height:1.05}
+.txt ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:5px 12px 5px 9px;border-radius:99px;background:var(--bg);box-shadow:0 2px 0 var(--edge)}
+.chips i{font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.figs div{border-top:2px solid var(--navy2);padding-top:6px}
+.figs b{display:block;font-family:"Newsreader",Georgia,serif;font-size:clamp(28px,3vw,36px);font-weight:500;line-height:1.1}
+.figs small{color:var(--muted);font-size:14px}
+:root[data-theme=dark] .figs div{border-color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .figs div{border-color:var(--sky)}}
+
+/* Mtomady art */
+.a-mto{background:#dff3fb}
+.fphone{position:relative;width:158px;padding:16px 14px 18px;border-radius:30px;background:linear-gradient(160deg,#2b4a63,#132a3d);transform:rotateY(20deg) rotateX(6deg) rotateZ(-4deg);
+  box-shadow:-12px 12px 0 #0c1d2b,-24px 34px 50px #17324a66}
+.fphone .scr{background:#cfe9c9;color:#183a1d;border-radius:8px;padding:9px 10px;font:600 12px/1.45 "Lato",sans-serif;box-shadow:inset 0 2px 6px #0003;min-height:112px}
+.fphone .scr b{display:block;margin-bottom:2px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+.keys span{height:24px;border-radius:8px;background:linear-gradient(#eef3f6,#c6d3dc);color:#17324a;font:700 12px/24px "Lato",sans-serif;text-align:center;box-shadow:0 3px 0 #8fa3b2}
+.a-mto .cube{--s:74px}
+.coin{position:absolute;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b632 60%,#c98a12);display:grid;place-items:center;font:900 22px "Lato",sans-serif;color:#7a4c00;
+  box-shadow:0 7px 0 #a36d0c,0 20px 28px #17324a55;animation:float 4.6s ease-in-out infinite}
+
+/* Arao art */
+.a-arao{background:var(--navy)}
+.scene{position:relative;width:320px;height:250px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-38deg)}
+.box{position:absolute;transform-style:preserve-3d}
+.box>i{position:absolute;left:0;top:0;display:block}
+.box .f{width:var(--w);height:var(--h);transform:translateZ(calc(var(--d)/2))}
+.box .bk{width:var(--w);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.box .r{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d))/2);transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.box .l{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d))/2);transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.box .tp{width:var(--w);height:var(--d);top:calc((var(--h) - var(--d))/2);transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.ctr .f,.ctr .bk{background:repeating-linear-gradient(90deg,var(--c) 0 9px,var(--c2) 9px 12px)}
+.ctr .r,.ctr .l{background:repeating-linear-gradient(90deg,var(--c2) 0 9px,var(--c3) 9px 12px)}
+.ctr .tp{background:var(--c)}
+.ctr .r::after{content:"";position:absolute;inset:8px;border:2px solid #0002;background:linear-gradient(90deg,transparent 48%,#0003 48% 52%,transparent 52%)}
+.parcel .f,.parcel .bk{background:#d39a5f}
+.parcel .r,.parcel .l{background:#b97f45}
+.parcel .tp{background:linear-gradient(90deg,#e4b07a 44%,#c9945e 44% 56%,#e4b07a 56%)}
+.label{position:absolute;left:22px;top:22px;font:900 15px "Lato",sans-serif;color:#0b3a4f;letter-spacing:.5px}
+.a-arao .tagc{position:absolute;right:7%;top:12%;background:#fff;color:#17324a;border-radius:12px;padding:9px 13px;font-size:13px;line-height:1.35;box-shadow:0 6px 0 #b9c8d3,0 18px 30px #0006;animation:float 5.4s ease-in-out infinite}
+.a-arao .tagc b{display:block;font-size:14px}
+
+/* Tanjona art */
+.a-tan{background:var(--sky)}
+.a-tan .phone{position:relative;width:186px;transform:rotateY(-20deg) rotateX(8deg) rotateZ(3deg)}
+.a-tan .ps{font-size:13px;gap:9px;padding:20px 14px}
+.a-tan .ps b{font-size:17px}
+.a-tan .cube{--s:66px}
+.ring{position:absolute;width:92px;height:92px;border-radius:50%;background:conic-gradient(#17324a 0 72%,#ffffff99 0);display:grid;place-items:center;box-shadow:0 8px 0 #2b8fb5,0 20px 30px #17324a55;animation:float 5.2s ease-in-out infinite}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+.ring b{position:relative;font-size:19px;color:#17324a}
+.ring small{position:relative;display:block;font-size:12px;color:#51616d;margin-top:-4px;text-align:center}
+
+/* experience */
+.exp{background:var(--soft)}
+.tl{position:relative;display:grid;gap:18px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;background:var(--bg);border-radius:16px;padding:20px 24px;box-shadow:0 4px 0 var(--edge);display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 24px}
+.job::before{content:"";position:absolute;left:-33px;top:23px;width:22px;height:22px;border-radius:50%;background:var(--sky);border:4px solid var(--soft)}
+.job time{color:var(--muted);font-size:15px;padding-top:3px}
+.job h3{font-size:21px}
+.job .org{color:var(--muted);margin-bottom:6px}
+.job p{max-width:64ch}
+
+/* tech grid */
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 16px}
+.tk{display:grid;justify-items:center;gap:10px;padding:20px 10px 16px;border-radius:18px;background:var(--tile);
+  box-shadow:0 1px 0 #ffffff80 inset,0 7px 0 var(--edge),0 16px 26px #17324a1f;transition:translate .2s,box-shadow .2s}
+.tk:hover{translate:0 -4px;box-shadow:0 1px 0 #ffffff80 inset,0 11px 0 var(--edge),0 22px 30px #17324a2b}
+.tk i{font-size:44px;line-height:1}
+.tk span{font-size:14.5px;font-weight:700;text-align:center}
+.tk small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.grp{margin:34px 0 14px;font-size:19px}
+.grp:first-of-type{margin-top:0}
+
+/* languages + education */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(40px,5vw,64px)}
+.duo h3.sec{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(28px,3vw,34px);margin-bottom:18px}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lg{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--tile);box-shadow:0 5px 0 var(--edge),0 12px 22px #17324a14}
+.lg svg{width:48px;height:32px;border-radius:5px;flex:none;box-shadow:0 3px 0 #0002;transform:perspective(200px) rotateY(-14deg)}
+.lg b{display:block}
+.lg span{color:var(--muted);font-size:14.5px}
+.lvl{display:flex;gap:3px;margin-top:5px}
+.lvl i{width:16px;height:5px;border-radius:3px;background:var(--line)}
+.lvl i.on{background:var(--sky)}
+.edu{display:grid;gap:12px}
+.edu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 16px;border-radius:16px;background:var(--tile);box-shadow:0 5px 0 var(--edge),0 12px 22px #17324a14}
+.edu span{color:var(--muted);font-size:14.5px;grid-column:1}
+.edu time{color:var(--muted);font-size:14.5px;grid-row:1;grid-column:2}
+
+/* contact */
+.contact{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(36px,4.8vw,54px)}
+.contact p{color:#cfdde8;margin-top:16px;max-width:32em}
+.clist{display:grid;gap:12px}
+.clist a,.clist div{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 18px;border-radius:14px;background:#ffffff12;text-decoration:none;color:#fff;box-shadow:0 4px 0 #0c1d2b;transition:translate .15s,background .15s}
+.clist a:hover,.clist a:focus-visible{background:#ffffff22;translate:0 -2px;outline:none}
+.clist svg{width:20px;height:20px;fill:var(--sky);flex:none}
+.clist small{color:#a9bfcf;margin-left:auto;font-size:13.5px}
+.contact .cube{--s:70px;opacity:.95}
+footer{background:var(--deep);color:#8fa6b8;font-size:14px;text-align:center;padding:18px 16px}
+
+@media (max-width:980px){
+  .hero .wrap,.contact .wrap,.duo{grid-template-columns:minmax(0,1fr)}
+  .proj{grid-template-columns:minmax(0,1fr)}
+  .proj:nth-child(even) .art{order:0}
+  .stage{max-width:640px;width:100%}
+  .contact .cube{display:none}
+}
+@media (max-width:600px){
+  nav .logo{display:none}
+  nav .links a{padding:10px 8px;font-size:14.5px}
+  .stage{height:330px}
+  .laptop{width:96%;left:0}
+  .app{grid-template-columns:minmax(0,1fr)}.app aside{display:none}
+  .rows div{grid-template-columns:minmax(0,1fr) auto}.rows span:nth-child(2){display:none}
+  .hero .phone{width:118px;bottom:0;right:-6px}
+  .hero .ps{font-size:11.5px;padding:12px 9px}
+  .cube.hide-s{display:none}
+  .art{min-height:300px}
+  .scene{scale:.72;translate:34px 0}
+  .stage{height:360px;margin-top:8px}
+  .rows div:nth-child(n+4){display:none}
+  .note{bottom:-26px}
+  .rig{transform:rotateX(6deg) rotateY(-5deg)}
+  .cube.edge{left:4%!important;transform:translateZ(40px)!important}
+  .hero .stage{margin-bottom:28px}
+  .a-mto .cube,.a-tan .cube{--s:54px}
+  .coin{width:60px;height:60px;font-size:18px}
+  .ring{width:80px;height:80px}
+  .job{grid-template-columns:minmax(0,1fr);padding:16px 18px}
+  .tl{padding-left:26px}.tl::before{left:7px}.job::before{left:-29px}
+  .langs{grid-template-columns:minmax(0,1fr)}
+  .tech{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px}
+  .tk i{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top">Fano Andriamahefa</a>
+    <div class="links">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a class="ic" href="https://www.linkedin.com/in/fano-andriamahefa-93b1a3193/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18H5.7V9.7h2.6zM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18.3 18h-2.6v-4c0-1-.02-2.2-1.35-2.2s-1.55 1.05-1.55 2.13V18h-2.6V9.7h2.5v1.13h.04a2.73 2.73 0 0 1 2.46-1.35c2.63 0 3.1 1.73 3.1 3.98z"/></svg></a>
+      <a class="ic" href="https://github.com/fanomallot" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="me">
+        <img src="photo.jpg" alt="Portrait of Fano Andriamahefa">
+        <span><b>Ainatina Fanomezana Andriamahefa</b><br>Antananarivo, Madagascar · UTC+3</span>
+      </div>
+      <h1>I build the <em>Rails and Vue.js</em> apps people use at work</h1>
+      <p class="lead">Six years of full-stack work: a health financing platform used by hundreds of clinics, a management system for a shipping company, and now my own offline-first mobile app. I like owning a feature from the first mockup to production.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:aafano19@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>aafano19@gmail.com</a>
+        <a class="btn ghost" href="#work">See my work</a>
+        <a class="btn ghost" href="Ainatina_Andriamahefa_CV.pdf">Download CV</a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" aria-label="3D illustration: a shipping dashboard on a laptop, a planning app on a phone, and floating Ruby, Rails, Vue.js, PostgreSQL and Docker blocks">
+      <div class="rig" id="rig">
+        <div class="floor"></div>
+        <div class="laptop">
+          <div class="lid"><div class="screen">
+            <div class="bar"><i></i><i></i><i></i><span>admin.company.app/shipments</span></div>
+            <div class="app">
+              <aside><b>Arao</b><span class="on">Shipments</span><span>Transport</span><span>Inventory</span><span>Tasks</span><span>Finance</span></aside>
+              <div class="m">
+                <div class="t">Shipments this month</div>
+                <div class="kpis"><div><b>148</b><small>Parcels</small></div><div><b>12</b><small>Containers</small></div><div><b>31</b><small>In customs</small></div></div>
+                <div class="rows" id="rows"></div>
+              </div>
+            </div>
+          </div></div>
+          <div class="base"></div>
+        </div>
+        <div class="phone">
+          <div class="ps">
+            <b>Today</b><small>Tanjona</small>
+            <div class="goal">Learn Mandarin<div class="track"><i style="width:62%"></i></div></div>
+            <div class="goal">Ship v1.0<div class="track"><i style="width:80%"></i></div></div>
+            <div class="habit"><i class="d"></i>Morning run</div>
+            <div class="habit"><i class="d"></i>Read 20 pages</div>
+            <div class="habit"><i></i>Review the week</div>
+          </div>
+        </div>
+        <div class="cube edge" style="--s:76px;left:-2%;top:0;transform:translateZ(140px);animation-delay:-1s"><i class="devicon-ruby-plain colored"></i></div>
+        <div class="cube" style="--s:62px;left:40%;top:-4%;transform:translateZ(60px);animation-delay:-2.5s"><i class="devicon-vuejs-plain colored"></i></div>
+        <div class="cube hide-s" style="--s:58px;right:2%;top:4%;transform:translateZ(90px);animation-delay:-3.4s"><i class="devicon-postgresql-plain colored"></i></div>
+        <div class="cube edge" style="--s:68px;left:-4%;bottom:12%;transform:translateZ(170px);animation-delay:-.4s"><i class="devicon-rails-plain colored"></i></div>
+        <div class="cube hide-s" style="--s:54px;left:44%;bottom:-2%;transform:translateZ(200px);animation-delay:-4.2s"><i class="devicon-docker-plain colored"></i></div>
+      </div>
+      <p class="note">Illustration with sample data</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected work</h2>
+      <p>Three products I've built, from the database to the screens people use every day. The illustrations use sample data.</p>
+    </div>
+    <div class="projects">
+
+      <article class="proj">
+        <div class="art a-mto" aria-hidden="true">
+          <div class="fphone">
+            <div class="scr"><b>Mtomady</b>1. Pay a consultation<br>2. My balance<br>3. My claims<br>0. Exit</div>
+            <div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div>
+          </div>
+          <div class="cube" style="left:12%;top:14%;animation-delay:-1.2s"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#2b8fb5"/></svg></div>
+          <div class="coin" style="right:13%;top:20%">Ar</div>
+          <div class="cube" style="--s:62px;right:16%;bottom:13%;animation-delay:-2.8s"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M9 12h8M9 15.5h8M9 19h5" fill="none" stroke="#17324a" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="txt">
+          <div class="tag">Web Developer · Feb 2021 – Nov 2025</div>
+          <h3>Mtomady</h3>
+          <p>A health financing platform that connects the organizations paying for care with clinics and patients.</p>
+          <div class="figs">
+            <div><b>477,000+</b><small>patients registered</small></div>
+            <div><b>124,000+</b><small>claims processed</small></div>
+            <div><b>525</b><small>healthcare providers</small></div>
+            <div><b>1,900</b><small>staff using it</small></div>
+          </div>
+          <ul>
+            <li>Worked on the main Rails and Vue.js web app, and on the USSD flow that lets patients pay with mobile money.</li>
+            <li>By the time I left, it ran 22 programs for 18 payers and had issued 2,600+ invoices.</li>
+            <li>Feature lead with the Product Owner: dug into recurring support tickets, proposed fixes, drew mockups before we built.</li>
+            <li>Designed and tuned the PostgreSQL schema as the data grew; code reviews, refactoring and a lot of pair programming.</li>
+          </ul>
+          <div class="chips"><span><i class="devicon-rails-plain colored"></i>Rails</span><span><i class="devicon-vuejs-plain colored"></i>Vue.js</span><span><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span><span><i class="devicon-docker-plain colored"></i>Docker</span><span><i class="devicon-amazonwebservices-plain-wordmark colored"></i>AWS</span></div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="art a-arao" aria-hidden="true">
+          <div class="scene">
+            <div class="box ctr" style="--w:250px;--h:96px;--d:100px;--c:#5cc2e6;--c2:#3fa9cf;--c3:#2b8fb5;left:20px;top:120px"><i class="f"><span class="label">ARAO</span></i><i class="bk"></i><i class="r"></i><i class="l"></i><i class="tp"></i></div>
+            <div class="box ctr" style="--w:250px;--h:96px;--d:100px;--c:#f4f7fa;--c2:#d9e3ea;--c3:#bfcdd8;left:20px;top:24px"><i class="f"></i><i class="bk"></i><i class="r"></i><i class="l"></i><i class="tp"></i></div>
+            <div class="box parcel" style="--w:56px;--h:46px;--d:56px;left:286px;top:170px"><i class="f"></i><i class="bk"></i><i class="r"></i><i class="l"></i><i class="tp"></i></div>
+            <div class="box parcel" style="--w:44px;--h:38px;--d:44px;left:292px;top:132px"><i class="f"></i><i class="bk"></i><i class="r"></i><i class="l"></i><i class="tp"></i></div>
+          </div>
+          <div class="tagc"><b>Container MSKU-41</b>Guangzhou → Tamatave<br>In transit</div>
+        </div>
+        <div class="txt">
+          <div class="tag">Freelance · Nov 2025 – Present</div>
+          <h3>Arao</h3>
+          <p>A management platform for a shipping company that brings goods in from China. One app serves several companies, each on its own subdomain.</p>
+          <ul>
+            <li>Building it from scratch with Rails 8 and Vue 3, with one side for staff and a portal for customers.</li>
+            <li>Split the business into modules (shipping, transport, inventory, tasks, finance), so a company only switches on what it uses.</li>
+            <li>Added roles and permissions, a change history, Excel/CSV import and export, and in-app messaging.</li>
+            <li>Available in English, French, Malagasy and Chinese. Tested with RSpec and Vitest, deployed with Docker and Kamal.</li>
+          </ul>
+          <div class="chips"><span><i class="devicon-rails-plain colored"></i>Rails 8</span><span><i class="devicon-vuejs-plain colored"></i>Vue 3</span><span><i class="devicon-tailwindcss-original colored"></i>Tailwind</span><span><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span><span><i class="devicon-redis-plain colored"></i>Redis</span><span><i class="devicon-rspec-plain colored"></i>RSpec</span></div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="art a-tan" aria-hidden="true">
+          <div class="phone">
+            <div class="ps">
+              <b>Today</b><small>Tanjona · Tuesday</small>
+              <div class="goal">Learn Mandarin<div class="track"><i style="width:62%"></i></div></div>
+              <div class="goal">Run a half marathon<div class="track"><i style="width:35%"></i></div></div>
+              <div class="habit"><i class="d"></i>Morning run</div>
+              <div class="habit"><i class="d"></i>Read 20 pages</div>
+              <div class="habit"><i></i>Review the week</div>
+            </div>
+          </div>
+          <div class="ring" style="left:12%;top:16%"><div><b>72%</b><small>this week</small></div></div>
+          <div class="cube" style="right:13%;top:18%;animation-delay:-1.6s"><i class="devicon-ionic-original colored"></i></div>
+          <div class="cube" style="--s:58px;right:18%;bottom:14%;animation-delay:-3.1s"><i class="devicon-sqlite-plain colored"></i></div>
+        </div>
+        <div class="txt">
+          <div class="tag">My own app · Android and iOS</div>
+          <h3>Tanjona</h3>
+          <p>A planning app for goals, tasks and habits that works with no connection at all.</p>
+          <ul>
+            <li>Data stays on the phone in SQLite. An optional account syncs it between devices through a Rails API.</li>
+            <li>Built with Ionic Vue and Capacitor, so one codebase runs on Android and iOS.</li>
+            <li>I wrote the architecture and design system docs before the code, and it has around 250 automated tests.</li>
+          </ul>
+          <div class="chips"><span><i class="devicon-ionic-original colored"></i>Ionic Vue</span><span><i class="devicon-capacitor-plain colored"></i>Capacitor</span><span><i class="devicon-sqlite-plain colored"></i>SQLite</span><span><i class="devicon-typescript-plain colored"></i>TypeScript</span><span><i class="devicon-rails-plain colored"></i>Rails API</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2><p>Six years of Ruby on Rails, from a bootcamp in 2019 to leading features on a health platform with 477,000+ patients.</p></div>
+    <div class="tl">
+      <div class="job"><time>Nov 2025 – Present</time><div><h3>Freelance Full-Stack Developer</h3><div class="org">Self-employed · Remote</div><p>Building Arao for a shipping company, and Tanjona, my own mobile app.</p></div></div>
+      <div class="job"><time>Feb 2021 – Nov 2025</time><div><h3>Web Developer</h3><div class="org">Mtomady · Health financing</div><p>Almost five years on the platform clinics and payers use to register patients and process claims, including the mobile money payment flow.</p></div></div>
+      <div class="job"><time>Jan 2020 – Feb 2021</time><div><h3>Web Developer</h3><div class="org">SAYNA · Hybrid</div><p>Worked on OIAM, a job board that connects employers and job seekers. Small team, so I did a bit of everything: database, back end, front end and some UI design.</p></div></div>
+      <div class="job"><time>Sept 2019 – Dec 2019</time><div><h3>Ruby on Rails Developer</h3><div class="org">Safidy</div><p>Built two Rails apps end to end, from the database to Heroku: AGRIGASY, a tool for farmers, and BAROCI, where citizens follow their elected officials and rate their work after the election.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills and tools</h2><p>What I use every week, and the tools around it.</p></div>
+    <h3 class="grp">Back end</h3><div class="tech" id="t-back"></div>
+    <h3 class="grp">Front end</h3><div class="tech" id="t-front"></div>
+    <h3 class="grp">Mobile</h3><div class="tech" id="t-mob"></div>
+    <h3 class="grp">Infrastructure and workflow</h3><div class="tech" id="t-ops"></div>
+
+    <div class="duo">
+      <div>
+        <h3 class="sec">Languages I speak</h3>
+        <div class="langs" id="langs"></div>
+      </div>
+      <div>
+        <h3 class="sec">Education and certificates</h3>
+        <div class="edu">
+          <div><b>Master's degree in Physics and Modeling</b><span>University of Antananarivo</span><time>2017</time></div>
+          <div><b>Full-stack web development bootcamp</b><span>The Hacking Project · Ruby on Rails</span><time>2019</time></div>
+          <div><b>Cambridge B2 First</b><span>CNELA Madagascar</span><time>2018</time></div>
+          <div><b>Lean Management Yellow Belt</b><span>Lean and project management</span><time>2023</time></div>
+          <div><b>Chinese language course</b><span>CFLC Madagascar</span><time>2025</time></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="cube" style="right:6%;top:14%;transform:rotate(8deg)"><i class="devicon-ruby-plain colored"></i></div>
+  <div class="cube" style="--s:56px;right:16%;bottom:12%;transform:rotate(-10deg);animation-delay:-2s"><i class="devicon-vuejs-plain colored"></i></div>
+  <div class="wrap">
+    <div>
+      <h2>Looking for a Rails and Vue.js developer?</h2>
+      <p>I'm open to full-time remote roles and freelance work. Send me a message and tell me about your project.</p>
+    </div>
+    <div class="clist">
+      <a href="mailto:aafano19@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>aafano19@gmail.com<small>Email</small></a>
+      <a href="https://www.linkedin.com/in/fano-andriamahefa-93b1a3193/"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18H5.7V9.7h2.6zM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18.3 18h-2.6v-4c0-1-.02-2.2-1.35-2.2s-1.55 1.05-1.55 2.13V18h-2.6V9.7h2.5v1.13h.04a2.73 2.73 0 0 1 2.46-1.35c2.63 0 3.1 1.73 3.1 3.98z"/></svg>Fano Andriamahefa<small>LinkedIn</small></a>
+      <a href="https://github.com/fanomallot"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>fanomallot<small>GitHub</small></a>
+      <a href="Ainatina_Andriamahefa_CV.pdf"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M12 10v7m-3-3 3 3 3-3" fill="none" stroke="#5cc2e6" stroke-width="1.8" stroke-linejoin="round"/></svg>Download my CV<small>PDF</small></a>
+      <div><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+261 34 04 415 86<small>Phone</small></div>
+    </div>
+  </div>
+</section>
+
+<footer>Ainatina Fanomezana Andriamahefa · Antananarivo, Madagascar</footer>
+
+<script>
+{
+  const rows = [
+    ["Guangzhou → Tamatave", "Container MSKU-41", "In transit", "p1"],
+    ["Yiwu → Antananarivo", "Air parcel #2087", "In customs", "p2"],
+    ["Shenzhen → Tamatave", "Container TGHU-09", "Delivered", "p3"],
+    ["Guangzhou → Antananarivo", "Air parcel #2091", "In transit", "p1"],
+    ["Ningbo → Tamatave", "Container CMAU-17", "Delivered", "p3"]
+  ];
+  document.getElementById("rows").innerHTML = rows
+    .map(([a, b, s, c]) => `<div><span>${a}</span><span>${b}</span><span class="pill ${c}">${s}</span></div>`).join("");
+
+  const tech = {
+    "t-back": [["ruby-plain","Ruby"],["rails-plain","Ruby on Rails"],["rspec-plain","RSpec"],["postgresql-plain","PostgreSQL"],["redis-plain","Redis"]],
+    "t-front": [["javascript-plain","JavaScript"],["typescript-plain","TypeScript"],["vuejs-plain","Vue.js"],["vitejs-plain","Vite"],["vitest-plain","Vitest"],["tailwindcss-original","Tailwind"],["sass-original","Sass"]],
+    "t-mob": [["ionic-original","Ionic Vue"],["capacitor-plain","Capacitor"],["sqlite-plain","SQLite"]],
+    "t-ops": [["docker-plain","Docker"],["amazonwebservices-plain-wordmark","AWS"],["heroku-original","Heroku"],["githubactions-plain","GitHub Actions"],["figma-plain","Figma"],["jira-plain","Jira"]]
+  };
+  for (const [id, list] of Object.entries(tech)) {
+    document.getElementById(id).innerHTML = list
+      .map(([icon, name]) => `<div class="tk"><i class="devicon-${icon} colored" aria-hidden="true"></i><span>${name}</span></div>`).join("");
+  }
+
+  const star = (cx, cy, r, rot = -90) => {
+    let p = "";
+    for (let i = 0; i < 10; i++) {
+      const a = (rot + i * 36) * Math.PI / 180, rr = i % 2 ? r * 0.382 : r;
+      p += (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(2) + " " + (cy + rr * Math.sin(a)).toFixed(2);
+    }
+    return p + "Z";
+  };
+  const flags = {
+    mg: '<rect width="30" height="20" fill="#fff"/><rect x="10" width="20" height="10" fill="#fc3d32"/><rect x="10" y="10" width="20" height="10" fill="#007e3a"/>',
+    fr: '<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/><rect x="20" width="10" height="20" fill="#ed2939"/>',
+    gb: '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>',
+    cn: '<rect width="30" height="20" fill="#ee1c25"/>' + [[5,5,3],[10,2,1],[12,4,1],[12,7,1],[10,9,1]].map(([x,y,r]) => `<path d="${star(x,y,r)}" fill="#ffde00"/>`).join("")
+  };
+  const langs = [["mg","Malagasy","Native",5],["fr","French","Fluent",4],["gb","English","Professional · B2",3],["cn","Chinese","Beginner",1]];
+  document.getElementById("langs").innerHTML = langs.map(([f, n, l, k]) =>
+    `<div class="lg"><svg viewBox="0 0 30 20" aria-hidden="true">${flags[f]}</svg><div><b>${n}</b><span>${l}</span><div class="lvl" aria-label="${k} of 5">${[1,2,3,4,5].map(i => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div></div></div>`).join("");
+
+  const stage = document.getElementById("stage"), rig = document.getElementById("rig");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && matchMedia("(pointer: fine)").matches) {
+    stage.closest(".hero").addEventListener("pointermove", e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      rig.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+      rig.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+    });
+    stage.closest(".hero").addEventListener("pointerleave", () => { rig.style.setProperty("--ry", "0deg"); rig.style.setProperty("--rx", "0deg"); });
+  }
+}
+</script>
+</body>
+</html>
